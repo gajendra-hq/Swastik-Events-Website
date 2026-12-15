@@ -388,9 +388,9 @@ export default function EventsSection({ events, onBookEvent, onOpenHost }) {
             <h2
               className="font-display"
               style={{
-                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
+                fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)',
                 fontWeight: 800,
-                lineHeight: 1.05,
+                lineHeight: 1.12,
                 color: 'var(--text-primary)',
               }}
             >

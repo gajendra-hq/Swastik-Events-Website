@@ -29,42 +29,41 @@ export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
               gap: '0.6rem',
               padding: '0.45rem 1rem',
               borderRadius: '999px',
-              marginBottom: '1.5rem',
+              marginBottom: '1.35rem',
             }}
           >
             <span className="pulse-dot" />
             <span
-              className="font-mono"
-              style={{ fontSize: '0.74rem', letterSpacing: '0.08em', color: 'var(--text-primary)', fontWeight: 600 }}
+              style={{ fontSize: '0.8rem', letterSpacing: '0.04em', color: 'var(--text-secondary)', fontWeight: 600 }}
             >
-              SWASTIK EVENTS • COLLEGE &amp; CORPORATE PLATFORM
+              Swastik Events • College &amp; Corporate Platform
             </span>
           </div>
 
           <h1
             className="font-display"
             style={{
-              fontSize: 'clamp(2.5rem, 5.2vw, 4.4rem)',
+              fontSize: 'clamp(2.25rem, 3.8vw, 3.25rem)',
               fontWeight: 800,
-              lineHeight: 1.04,
-              letterSpacing: '-0.03em',
-              marginBottom: '1.35rem',
+              lineHeight: 1.12,
+              letterSpacing: '-0.02em',
+              marginBottom: '1.15rem',
               color: 'var(--text-primary)',
             }}
           >
-            HOST &amp; JOIN{' '}
-            <span className="text-holo" style={{ display: 'block' }}>
-              SPATIAL EVENTS
+            Host &amp; Join{' '}
+            <span className="text-holo">
+              Spatial Events
             </span>
           </h1>
 
           <p
             style={{
-              fontSize: '1.1rem',
-              lineHeight: 1.7,
+              fontSize: '1.04rem',
+              lineHeight: 1.65,
               color: 'var(--text-secondary)',
-              maxWidth: '600px',
-              margin: '0 auto 2.1rem',
+              maxWidth: '580px',
+              margin: '0 auto 2rem',
             }}
           >
             A clean, interactive 3D platform to discover college fests, corporate summits, and live

@@ -88,7 +88,7 @@ export default function RegistrationSection({ events, onBookPass }) {
           </div>
           <h2
             className="font-display"
-            style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.2rem)', fontWeight: 800, lineHeight: 1.05 }}
+            style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)', fontWeight: 800, lineHeight: 1.12 }}
           >
             Event <span className="text-holo">Registration</span>
           </h2>

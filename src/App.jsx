@@ -187,7 +187,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigateTo} onOpenHost={() => setHostModalOpen(true)} />
 
       <Suspense fallback={null}>
         {hostModalOpen && (

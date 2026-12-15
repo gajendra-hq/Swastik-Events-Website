@@ -27,9 +27,9 @@ export default function AboutSection() {
           <h2
             className="font-display"
             style={{
-              fontSize: 'clamp(2.1rem, 4.2vw, 3.3rem)',
+              fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)',
               fontWeight: 800,
-              lineHeight: 1.06,
+              lineHeight: 1.12,
               color: 'var(--text-primary)',
               marginBottom: '1rem',
             }}

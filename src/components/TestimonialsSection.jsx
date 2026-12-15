@@ -48,7 +48,7 @@ export default function TestimonialsSection() {
           <h2
             className="font-display"
             style={{
-              fontSize: 'clamp(1.85rem, 3.6vw, 2.75rem)',
+              fontSize: 'clamp(1.65rem, 2.6vw, 2.2rem)',
               fontWeight: 800,
               color: 'var(--text-primary)',
             }}
