@@ -1,7 +1,6 @@
 import React from 'react';
 import { Mic2, Sparkles } from 'lucide-react';
 import { SPEAKERS_DATA } from '../data/eventsData';
-import { soundEngine } from '../utils/soundEngine';
 
 export default function SpeakersSection() {
   return (
@@ -43,7 +42,6 @@ export default function SpeakersSection() {
             <div
               key={sp.name}
               className="glass-panel"
-              onMouseEnter={() => soundEngine.playHover()}
               style={{
                 borderRadius: '22px',
                 padding: '1.5rem',

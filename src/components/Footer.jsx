@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUp, Mail, Phone, MapPin, Send, CheckCircle2, PlusCircle } from 'lucide-react';
+import { ArrowUp, ArrowRight, Mail, Clock, MapPin, Send, CheckCircle2, PlusCircle } from 'lucide-react';
 
 export default function Footer({ onNavigate, onOpenHost }) {
   const [email, setEmail] = useState('');
@@ -17,13 +17,119 @@ export default function Footer({ onNavigate, onOpenHost }) {
       style={{
         position: 'relative',
         zIndex: 10,
-        padding: '3.5rem 0 2rem',
+        padding: '2.75rem 0 1.75rem',
         borderTop: '1px solid var(--border-glass)',
         background: 'var(--bg-footer)',
         backdropFilter: 'blur(16px)',
       }}
     >
       <div className="section-container">
+        {/* Aakriti-Inspired Pre-Footer Editorial Hosting CTA Banner */}
+        <div
+          className="glass-panel-strong"
+          style={{
+            borderRadius: '24px',
+            padding: 'clamp(1.4rem, 3vw, 2.2rem)',
+            marginBottom: '3rem',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.75rem',
+            alignItems: 'center',
+          }}
+        >
+          <div>
+            <h3
+              className="font-display"
+              style={{
+                fontSize: 'clamp(1.45rem, 2.4vw, 1.95rem)',
+                fontWeight: 800,
+                lineHeight: 1.15,
+                color: 'var(--text-primary)',
+                marginBottom: '0.55rem',
+              }}
+            >
+              Let’s create something extraordinary together.
+            </h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+              Publish your college fest, tech summit, or cultural evening live with instant ticketing.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.1rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <Mail size={13} color="var(--sky)" /> hello@swastikevents.in
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <Clock size={13} color="var(--indigo)" /> Mon–Sat • 10 AM – 6 PM IST
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              position: 'relative',
+              borderRadius: '18px',
+              overflow: 'hidden',
+              height: '140px',
+              border: '1px solid var(--border-strong)',
+              display: 'grid',
+              placeItems: 'center',
+            }}
+          >
+            <img
+              src="./images/ceremony.jpg"
+              alt="Host an event with Swastik Events"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'rgba(13, 14, 17, 0.45)',
+              }}
+            />
+            <button
+              type="button"
+              onClick={onOpenHost}
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                padding: '0.5rem 0.55rem 0.5rem 1.25rem',
+                borderRadius: '999px',
+                border: 'none',
+                background: '#ffffff',
+                color: '#111318',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 10px 25px rgba(0, 0, 0, 0.3)',
+              }}
+            >
+              <span>Host an Event</span>
+              <span
+                style={{
+                  width: '30px',
+                  height: '30px',
+                  borderRadius: '50%',
+                  background: '#111318',
+                  color: '#ffffff',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <ArrowRight size={14} />
+              </span>
+            </button>
+          </div>
+        </div>
+
         {/* 4-Column Professional Event Platform Grid */}
         <div
           style={{
@@ -39,13 +145,28 @@ export default function Footer({ onNavigate, onOpenHost }) {
             <div
               className="font-display"
               style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.65rem',
                 fontWeight: 800,
                 fontSize: '1.25rem',
                 color: 'var(--text-primary)',
                 marginBottom: '0.75rem',
               }}
             >
-              Swastik <span style={{ color: 'var(--indigo)' }}>Events</span>
+              <img
+                src="./images/swastik_logo.png"
+                alt="Swastik Events Logo"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+              <span>
+                Swastik <span style={{ color: 'var(--indigo)' }}>Events</span>
+              </span>
             </div>
             <p
               style={{
@@ -55,8 +176,8 @@ export default function Footer({ onNavigate, onOpenHost }) {
                 marginBottom: '1.25rem',
               }}
             >
-              A spatial 3D event platform for colleges, corporate summits, concerts, and
-              communities to host and join memorable experiences effortlessly.
+              An end-to-end event platform for college fests, corporate summits, workshops, and
+              cultural evenings — built to discover, host, and manage passes effortlessly.
             </p>
             <button
               type="button"
@@ -86,8 +207,8 @@ export default function Footer({ onNavigate, onOpenHost }) {
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'events', label: 'Browse Events' },
-                { id: 'about', label: 'About & 3D Venue' },
-                { id: 'registration', label: 'Registration & 3D Pass' },
+                { id: 'about', label: 'About & Features' },
+                { id: 'registration', label: 'Registration & E-Pass' },
                 { id: 'contact', label: 'Contact & Support' },
               ].map((link) => (
                 <li key={link.id}>
@@ -130,7 +251,7 @@ export default function Footer({ onNavigate, onOpenHost }) {
               {[
                 'College Fests & Hackathons',
                 'Corporate & Tech Summits',
-                'DJ Nights & Concerts',
+                'Cultural Nights & Concerts',
                 'Esports LAN Tournaments',
                 'Hands-On Workshops',
               ].map((cat) => (
@@ -176,7 +297,7 @@ export default function Footer({ onNavigate, onOpenHost }) {
                 <Mail size={14} color="var(--indigo)" /> hello@swastikevents.in
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                <Phone size={14} color="var(--sky)" /> +91 98765 43210
+                <Clock size={14} color="var(--sky)" /> Mon–Sat • 10 AM – 6 PM IST
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                 <MapPin size={14} color="var(--rose)" /> Innovation Wing, Campus Hub

@@ -1,7 +1,9 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import Scene3D from './components/Scene3D';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import HomeEditorialShowcase from './components/HomeEditorialShowcase';
+import PortfolioSection from './components/PortfolioSection';
+import FeaturesSection from './components/FeaturesSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
 import { INITIAL_EVENTS_DATA } from './data/eventsData';
@@ -12,6 +14,7 @@ const RegistrationSection = lazy(() => import('./components/RegistrationSection'
 const ContactSection = lazy(() => import('./components/ContactSection'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
 const HostEventModal = lazy(() => import('./components/HostEventModal'));
+const MyPassesModal = lazy(() => import('./components/MyPassesModal'));
 
 const HASH_TO_PAGE = {
   '': 'home',
@@ -61,22 +64,49 @@ function PageLoader() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
-  const [pulseTrigger, setPulseTrigger] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [bookingState, setBookingState] = useState({ open: false, item: null });
   const [hostModalOpen, setHostModalOpen] = useState(false);
+  const [passesModalOpen, setPassesModalOpen] = useState(false);
   const [isLightTheme, setIsLightTheme] = useState(getInitialLightTheme);
 
   const [events, setEvents] = useState(() => {
     try {
-      const savedCustom = localStorage.getItem('aether_custom_events');
-      const customList = savedCustom ? JSON.parse(savedCustom) : [];
+      const savedCustom = localStorage.getItem('swastik_custom_events');
+      const rawCustom = savedCustom ? JSON.parse(savedCustom) : [];
+      const customList = rawCustom.map((ev) => ({
+        ...ev,
+        image:
+          ev.image === './images/dj_party.jpg'
+            ? './images/concert.jpg'
+            : ev.image === './images/workshop.svg'
+            ? './images/workshop.jpg'
+            : ev.image,
+      }));
       return [...customList, ...INITIAL_EVENTS_DATA];
     } catch {
       return INITIAL_EVENTS_DATA;
     }
   });
 
-  // Sync theme attribute & notify 3D scenes; also follow system changes unless overridden
+  const [savedEventIds, setSavedEventIds] = useState(() => {
+    try {
+      const raw = localStorage.getItem('swastik_saved_events');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [bookedPasses, setBookedPasses] = useState(() => {
+    try {
+      const raw = localStorage.getItem('swastik_booked_passes');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const forced = params.get('theme');
@@ -93,6 +123,22 @@ export default function App() {
     mq.addEventListener('change', onSysChange);
     return () => mq.removeEventListener('change', onSysChange);
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('swastik_saved_events', JSON.stringify(savedEventIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [savedEventIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('swastik_booked_passes', JSON.stringify(bookedPasses));
+    } catch {
+      // ignore storage errors
+    }
+  }, [bookedPasses]);
 
   const handleToggleTheme = () => {
     setIsLightTheme((prev) => {
@@ -127,7 +173,7 @@ export default function App() {
       const updated = [newEvent, ...prev];
       try {
         const customOnly = updated.filter((ev) => String(ev.id).startsWith('custom-'));
-        localStorage.setItem('aether_custom_events', JSON.stringify(customOnly));
+        localStorage.setItem('swastik_custom_events', JSON.stringify(customOnly));
       } catch {
         // ignore storage errors
       }
@@ -136,31 +182,76 @@ export default function App() {
     navigateTo('events');
   };
 
+  const handleDeleteEvent = (eventId) => {
+    setEvents((prev) => {
+      const updated = prev.filter((ev) => ev.id !== eventId);
+      try {
+        const customOnly = updated.filter((ev) => String(ev.id).startsWith('custom-'));
+        localStorage.setItem('swastik_custom_events', JSON.stringify(customOnly));
+      } catch {
+        // ignore storage errors
+      }
+      return updated;
+    });
+  };
+
+  const handleToggleSaveEvent = (eventId) => {
+    setSavedEventIds((prev) =>
+      prev.includes(eventId) ? prev.filter((id) => id !== eventId) : [...prev, eventId]
+    );
+  };
+
+  const handleConfirmBooking = (passRecord, eventId, qty = 1) => {
+    setBookedPasses((prev) => [passRecord, ...prev]);
+    if (eventId) {
+      setEvents((prev) =>
+        prev.map((ev) =>
+          ev.id === eventId ? { ...ev, seatsLeft: Math.max(0, ev.seatsLeft - qty) } : ev
+        )
+      );
+    }
+  };
+
+  const handleClearPass = (passId) => {
+    setBookedPasses((prev) => prev.filter((p) => p.id !== passId));
+  };
+
+  const handleSelectCategory = (categoryId) => {
+    setSelectedCategory(categoryId || 'all');
+    navigateTo('events');
+  };
+
   const openBooking = (item = null) => {
     setBookingState({ open: true, item });
   };
 
   return (
-    <div className="cyber-grid-overlay" style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Scene3D pulseTrigger={pulseTrigger} />
-
+    <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar
         activePage={activePage}
         onNavigate={navigateTo}
-        onOpenBooking={() => openBooking(null)}
         onOpenHost={() => setHostModalOpen(true)}
+        onOpenPasses={() => setPassesModalOpen(true)}
+        passCount={bookedPasses.length}
         isLightTheme={isLightTheme}
         onToggleTheme={handleToggleTheme}
       />
 
-      <main key={activePage} className="page-transition" style={{ flex: 1, paddingTop: activePage === 'home' ? 0 : '3.5rem' }}>
+      <main key={activePage} className="page-transition" style={{ flex: 1, paddingTop: activePage === 'home' ? 0 : '2.25rem' }}>
         {activePage === 'home' && (
           <>
             <HeroSection
-              onPulse={() => setPulseTrigger((p) => p + 1)}
               onNavigate={navigateTo}
               onOpenHost={() => setHostModalOpen(true)}
             />
+            <HomeEditorialShowcase
+              onNavigate={navigateTo}
+              onSelectCategory={handleSelectCategory}
+              onOpenHost={() => setHostModalOpen(true)}
+              onBookFeatured={(ev) => openBooking(ev)}
+            />
+            <PortfolioSection onNavigate={navigateTo} />
+            <FeaturesSection onNavigate={navigateTo} onOpenHost={() => setHostModalOpen(true)} />
             <TestimonialsSection />
           </>
         )}
@@ -169,17 +260,28 @@ export default function App() {
           {activePage === 'events' && (
             <EventsSection
               events={events}
+              activeCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              savedEventIds={savedEventIds}
+              onToggleSaveEvent={handleToggleSaveEvent}
               onBookEvent={(ev) => openBooking(ev)}
               onOpenHost={() => setHostModalOpen(true)}
+              onDeleteEvent={handleDeleteEvent}
             />
           )}
 
-          {activePage === 'about' && <AboutSection />}
+          {activePage === 'about' && (
+            <AboutSection
+              onNavigate={navigateTo}
+              onOpenHost={() => setHostModalOpen(true)}
+            />
+          )}
 
           {activePage === 'registration' && (
             <RegistrationSection
               events={events}
               onBookPass={(passItem) => openBooking(passItem)}
+              onConfirmBooking={handleConfirmBooking}
             />
           )}
 
@@ -203,6 +305,16 @@ export default function App() {
             isOpen={bookingState.open}
             item={bookingState.item}
             onClose={() => setBookingState({ open: false, item: null })}
+            onConfirmBooking={handleConfirmBooking}
+          />
+        )}
+
+        {passesModalOpen && (
+          <MyPassesModal
+            isOpen={passesModalOpen}
+            passes={bookedPasses}
+            onClose={() => setPassesModalOpen(false)}
+            onClearPass={handleClearPass}
           />
         )}
       </Suspense>

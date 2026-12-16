@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Ticket, PlusCircle, Sun, Moon } from 'lucide-react';
+import { PlusCircle, Sun, Moon, Wallet } from 'lucide-react';
 
 const NAV_PAGES = [
   { id: 'home', label: 'Home', hash: '#/' },
@@ -12,8 +12,9 @@ const NAV_PAGES = [
 export default function Navbar({
   activePage,
   onNavigate,
-  onOpenBooking,
   onOpenHost,
+  onOpenPasses,
+  passCount = 0,
   isLightTheme,
   onToggleTheme,
 }) {
@@ -29,10 +30,10 @@ export default function Navbar({
     <header
       style={{
         position: 'fixed',
-        top: '1rem',
+        top: '0.85rem',
         left: '50%',
         transform: 'translateX(-50%)',
-        width: 'min(1200px, calc(100% - 2rem))',
+        width: 'min(1400px, calc(100% - 2rem))',
         zIndex: 50,
       }}
     >
@@ -40,11 +41,11 @@ export default function Navbar({
         className={scrolled ? 'glass-panel-strong' : 'glass-panel'}
         style={{
           borderRadius: '999px',
-          padding: '0.65rem 1.35rem',
+          padding: '0.6rem 1.25rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '1rem',
+          gap: '0.75rem',
         }}
       >
         <a
@@ -54,12 +55,26 @@ export default function Navbar({
             onNavigate('home');
           }}
           style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.6rem',
             textDecoration: 'none',
             color: 'var(--text-primary)',
+            flexShrink: 0,
           }}
         >
-          <span className="font-display" style={{ fontWeight: 800, fontSize: '1.12rem', letterSpacing: '0.03em' }}>
-            Swastik <span style={{ color: 'var(--rose)' }}>Events</span>
+          <img
+            src="./images/swastik_logo.png"
+            alt="Swastik Events Logo"
+            style={{
+              width: '28px',
+              height: '28px',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
+          <span className="font-display" style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '0.02em' }}>
+            Swastik <span style={{ color: 'var(--indigo)' }}>Events</span>
           </span>
         </a>
 
@@ -69,9 +84,9 @@ export default function Navbar({
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '0.35rem',
+            gap: '0.2rem',
             background: 'var(--pill-bg)',
-            padding: '0.3rem',
+            padding: '0.26rem',
             borderRadius: '999px',
           }}
         >
@@ -86,15 +101,15 @@ export default function Navbar({
                   onNavigate(item.id);
                 }}
                 style={{
-                  padding: '0.45rem 0.95rem',
+                  padding: '0.42rem 0.82rem',
                   borderRadius: '999px',
-                  fontSize: '0.86rem',
+                  fontSize: '0.84rem',
                   fontWeight: 600,
                   textDecoration: 'none',
+                  whiteSpace: 'nowrap',
                   transition: 'all 0.2s ease',
                   background: active ? 'var(--grad-brand)' : 'transparent',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
-                  boxShadow: active ? '0 4px 14px rgba(249, 115, 22, 0.35)' : 'none',
                 }}
               >
                 {item.label}
@@ -103,7 +118,7 @@ export default function Navbar({
           })}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
           {/* Compact Icon-Only Sun / Half-Moon Theme Toggle */}
           <button
             type="button"
@@ -121,39 +136,54 @@ export default function Navbar({
               borderRadius: '50%',
               border: '1px solid var(--border-strong)',
               background: 'var(--pill-bg)',
-              color: isLightTheme ? '#f97316' : '#38bdf8',
+              color: isLightTheme ? '#f59e0b' : '#38bdf8',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
-              transition: 'all 0.25s ease',
+              transition: 'all 0.22s ease',
             }}
           >
             {isLightTheme ? <Sun size={17} /> : <Moon size={17} />}
           </button>
 
+          {/* My Passes Digital Wallet */}
           <button
             type="button"
-            onClick={onOpenHost}
-            className="btn-ghost"
+            onClick={onOpenPasses}
+            title="My Booked Passes"
+            aria-label="Open My Passes Wallet"
             style={{
-              padding: '0.52rem 1rem',
-              fontSize: '0.84rem',
-              borderColor: 'rgba(249, 115, 22, 0.4)',
-              color: 'var(--rose)',
+              height: '36px',
+              padding: passCount > 0 ? '0 0.7rem' : '0',
+              minWidth: '36px',
+              borderRadius: '999px',
+              border: '1px solid var(--border-strong)',
+              background: passCount > 0 ? 'rgba(99, 102, 241, 0.14)' : 'var(--pill-bg)',
+              color: passCount > 0 ? 'var(--indigo)' : 'var(--text-secondary)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.35rem',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              cursor: 'pointer',
             }}
           >
-            <PlusCircle size={15} />
-            <span>Host Event</span>
+            <Wallet size={15} />
+            {passCount > 0 && <span>{passCount}</span>}
           </button>
 
           <button
             type="button"
+            onClick={onOpenHost}
             className="btn-primary"
-            onClick={onOpenBooking}
-            style={{ padding: '0.55rem 1.15rem', fontSize: '0.84rem' }}
+            style={{
+              padding: '0.52rem 1.05rem',
+              fontSize: '0.84rem',
+            }}
           >
-            <Ticket size={15} />
-            <span>Book Pass</span>
+            <PlusCircle size={15} />
+            <span>Host Event</span>
           </button>
         </div>
       </nav>
@@ -195,7 +225,7 @@ export default function Navbar({
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 1060px) {
           .nav-links-desktop {
             display: none !important;
           }

@@ -1,5 +1,20 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Clock, MapPin, Send, CheckCircle2, ChevronDown } from 'lucide-react';
+
+const FAQS = [
+  {
+    q: 'How can I host a college or corporate event on Swastik Events?',
+    a: 'Click "Host Event" in the top bar, fill in your event title, category, venue, seats, and ticket fee — your event is published live immediately and open for attendees to join.',
+  },
+  {
+    q: 'Are student discount promo codes supported?',
+    a: 'Yes! Use STUDENT50 for 50% off or SWASTIK20 for 20% off during checkout on any paid event or pass tier.',
+  },
+  {
+    q: 'Where can I re-download my E-Pass or add events to my calendar?',
+    a: 'All booked passes are automatically saved in the "My Passes" wallet in the top navbar, where you can download the high-res PNG badge or export a .ICS calendar invite anytime.',
+  },
+];
 
 export default function ContactSection() {
   const [name, setName] = useState('');
@@ -7,6 +22,7 @@ export default function ContactSection() {
   const [subject, setSubject] = useState('Host a College / Corporate Event');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -14,7 +30,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" style={{ padding: '4.5rem 0 4rem', position: 'relative' }}>
+    <section id="contact" style={{ padding: '3.25rem 0 3rem', position: 'relative' }}>
       <div className="section-container">
         <div style={{ maxWidth: '640px', marginBottom: '2.5rem' }}>
           <div
@@ -24,9 +40,9 @@ export default function ContactSection() {
               alignItems: 'center',
               gap: '0.45rem',
               fontSize: '0.78rem',
-              color: 'var(--rose)',
-              letterSpacing: '0.12em',
-              marginBottom: '0.65rem',
+              color: 'var(--indigo)',
+              letterSpacing: '0.1em',
+              marginBottom: '0.5rem',
               fontWeight: 700,
             }}
           >
@@ -51,17 +67,18 @@ export default function ContactSection() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '1.75rem',
             alignItems: 'start',
+            marginBottom: '3.5rem',
           }}
         >
           {/* Contact Info Cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {[
               { icon: Mail, label: 'Email Support', value: 'hello@swastikevents.in', color: 'var(--sky)' },
-              { icon: Phone, label: 'Event Desk', value: '+91 98765 43210', color: 'var(--rose)' },
+              { icon: Clock, label: 'Inquiry Desk Hours', value: 'Mon – Sat • 10:00 AM – 6:00 PM IST', color: 'var(--rose)' },
               {
                 icon: MapPin,
                 label: 'Campus & Corporate Hub',
-                value: 'Innovation Wing, Main Auditorium Road, India',
+                value: 'Student Activity & Auditorium Wing, India',
                 color: 'var(--indigo)',
               },
             ].map((info) => {
@@ -92,7 +109,7 @@ export default function ContactSection() {
                     <Icon size={20} color={info.color} />
                   </div>
                   <div>
-                    <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                       {info.label}
                     </div>
                     <div style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
@@ -109,7 +126,7 @@ export default function ContactSection() {
             {!sent ? (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div>
-                  <label className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
+                  <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     YOUR NAME *
                   </label>
                   <input
@@ -132,7 +149,7 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
+                  <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     EMAIL ADDRESS *
                   </label>
                   <input
@@ -155,7 +172,7 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
+                  <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     INQUIRY TYPE
                   </label>
                   <select
@@ -180,7 +197,7 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
+                  <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     MESSAGE *
                   </label>
                   <textarea
@@ -230,6 +247,68 @@ export default function ContactSection() {
                 </button>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Interactive FAQ Accordion */}
+        <div style={{ maxWidth: '820px' }}>
+          <h3 className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1.1rem' }}>
+            Frequently Asked Questions
+          </h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="glass-panel"
+                  style={{ borderRadius: '16px', overflow: 'hidden' }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    style={{
+                      width: '100%',
+                      padding: '1.05rem 1.25rem',
+                      background: 'transparent',
+                      border: 'none',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '1rem',
+                      textAlign: 'left',
+                      color: 'var(--text-primary)',
+                      fontWeight: 600,
+                      fontSize: '0.95rem',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      size={17}
+                      color="var(--indigo)"
+                      style={{
+                        flexShrink: 0,
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div
+                      style={{
+                        padding: '0 1.25rem 1.1rem',
+                        fontSize: '0.9rem',
+                        lineHeight: 1.6,
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

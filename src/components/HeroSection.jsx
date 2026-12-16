@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, PlusCircle, Box, Calendar, Ticket } from 'lucide-react';
+import { ArrowRight, PlusCircle, Star } from 'lucide-react';
 
 export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
   return (
@@ -7,165 +7,250 @@ export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
       id="hero"
       onClick={onPulse}
       style={{
-        paddingTop: '7.5rem',
-        paddingBottom: '3.5rem',
+        paddingTop: '5.5rem',
+        paddingBottom: '1.5rem',
         position: 'relative',
-        cursor: 'crosshair',
       }}
     >
-      <div className="section-container" style={{ width: '100%' }}>
-        <div
-          style={{
-            maxWidth: '820px',
-            margin: '0 auto',
-            textAlign: 'center',
-          }}
-        >
-          <div
-            className="glass-panel"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              padding: '0.45rem 1rem',
-              borderRadius: '999px',
-              marginBottom: '1.35rem',
-            }}
-          >
-            <span className="pulse-dot" />
-            <span
-              style={{ fontSize: '0.8rem', letterSpacing: '0.04em', color: 'var(--text-secondary)', fontWeight: 600 }}
-            >
-              Swastik Events • College &amp; Corporate Platform
-            </span>
-          </div>
-
-          <h1
-            className="font-display"
-            style={{
-              fontSize: 'clamp(2.25rem, 3.8vw, 3.25rem)',
-              fontWeight: 800,
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              marginBottom: '1.15rem',
-              color: 'var(--text-primary)',
-            }}
-          >
-            Host &amp; Join{' '}
-            <span className="text-holo">
-              Spatial Events
-            </span>
-          </h1>
-
-          <p
-            style={{
-              fontSize: '1.04rem',
-              lineHeight: 1.65,
-              color: 'var(--text-secondary)',
-              maxWidth: '580px',
-              margin: '0 auto 2rem',
-            }}
-          >
-            A clean, interactive 3D platform to discover college fests, corporate summits, and live
-            concerts — or publish your own event in seconds.
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '1rem',
-              marginBottom: '3rem',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => onNavigate('events')}
-            >
-              <span>Explore Events</span>
-              <ArrowUpRight size={18} />
-            </button>
-
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={onOpenHost}
-              style={{ borderColor: 'rgba(249, 115, 22, 0.35)', color: 'var(--rose)' }}
-            >
-              <PlusCircle size={17} />
-              <span>Host an Event</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Full-Width 3-Card Quick Page Shortcuts */}
+      <div className="section-container">
+        {/* Aakriti-Inspired Full-Bleed Architectural Event Stage Hero */}
         <div
           onClick={(e) => e.stopPropagation()}
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1.25rem',
+            position: 'relative',
+            borderRadius: '26px',
+            overflow: 'hidden',
+            minHeight: '590px',
+            border: '1px solid var(--border-strong)',
+            boxShadow: 'var(--shadow-glass)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            backgroundColor: '#0e0f13',
           }}
         >
-          {[
-            {
-              page: 'about',
-              icon: Box,
-              title: 'About & 3D Venue',
-              sub: 'Speakers & interactive 3D stage modes',
-              color: 'var(--indigo)',
-            },
-            {
-              page: 'registration',
-              icon: Ticket,
-              title: 'Registration & Pass',
-              sub: 'Register & customize 3D badge',
-              color: 'var(--rose)',
-            },
-            {
-              page: 'contact',
-              icon: Calendar,
-              title: 'Contact Us',
-              sub: 'Host & support desk inquiries',
-              color: 'var(--sky)',
-            },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <button
-                key={card.page}
-                type="button"
-                onClick={() => onNavigate(card.page)}
-                className="glass-panel"
+          {/* Full-Bleed Real Event Photography */}
+          <img
+            src="./images/hero_showcase.jpg"
+            alt="Swastik Events auditorium keynote stage and live audience"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 42%',
+              display: 'block',
+            }}
+          />
+
+          {/* Architectural Dark Vignette Gradient for crisp WCAG contrast */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(180deg, rgba(11,12,16,0.58) 0%, rgba(11,12,16,0.28) 42%, rgba(11,12,16,0.88) 100%)',
+            }}
+          />
+
+          {/* Top Oversized Translucent Display Wordmark */}
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              padding: '2.25rem 2.25rem 0',
+              textAlign: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <div
+              className="font-display"
+              style={{
+                fontSize: 'clamp(3.6rem, 11.5vw, 8.8rem)',
+                fontWeight: 800,
+                lineHeight: 0.88,
+                letterSpacing: '-0.03em',
+                background: 'linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+                userSelect: 'none',
+              }}
+            >
+              SWASTIK
+            </div>
+            <div
+              className="font-mono"
+              style={{
+                marginTop: '0.35rem',
+                fontSize: 'clamp(0.68rem, 1.3vw, 0.84rem)',
+                letterSpacing: '0.28em',
+                color: 'rgba(255, 255, 255, 0.9)',
+                fontWeight: 600,
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.65)',
+              }}
+            >
+              EVENTS &amp; EXPERIENCES PLATFORM
+            </div>
+          </div>
+
+          {/* Bottom Split: Left Tagline + Pill CTAs / Right Stacked Glass Metrics */}
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              padding: '2rem clamp(1.35rem, 3.5vw, 2.5rem)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: '2rem',
+            }}
+          >
+            <div style={{ maxWidth: '490px' }}>
+              <h1
+                className="font-display"
                 style={{
-                  borderRadius: '18px',
-                  padding: '1.25rem 1.35rem',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 18px 36px rgba(15, 23, 42, 0.14)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-glass)';
+                  fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.1,
+                  color: '#ffffff',
+                  marginBottom: '0.75rem',
                 }}
               >
-                <Icon size={22} color={card.color} style={{ marginBottom: '0.65rem' }} />
-                <div className="font-display" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {card.title}
+                Designing Moments.
+                <br />
+                Powering Every Stage.
+              </h1>
+              <p
+                style={{
+                  fontSize: '0.96rem',
+                  lineHeight: 1.6,
+                  color: 'rgba(241, 245, 249, 0.86)',
+                  marginBottom: '1.4rem',
+                }}
+              >
+                College fests, corporate summits, cultural evenings, and workshops — curated,
+                hosted, and booked cleanly in one place.
+              </p>
+
+              {/* Editorial White Pill CTA + Subtle Host Action */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('events')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.7rem',
+                    padding: '0.52rem 0.55rem 0.52rem 1.3rem',
+                    borderRadius: '999px',
+                    border: 'none',
+                    background: '#ffffff',
+                    color: '#111318',
+                    fontSize: '0.9rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    boxShadow: '0 10px 26px rgba(0, 0, 0, 0.28)',
+                    transition: 'transform 0.2s ease',
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-2px)')}
+                  onMouseOut={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
+                >
+                  <span>Explore Events</span>
+                  <span
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      background: '#111318',
+                      color: '#ffffff',
+                      display: 'grid',
+                      placeItems: 'center',
+                    }}
+                  >
+                    <ArrowRight size={15} />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenHost}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.82rem 1.3rem',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(255, 255, 255, 0.28)',
+                    background: 'rgba(17, 19, 24, 0.56)',
+                    backdropFilter: 'blur(12px)',
+                    color: '#ffffff',
+                    fontSize: '0.88rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <PlusCircle size={15} color="#fbbf24" />
+                  <span>Host Event</span>
+                </button>
+              </div>
+
+              <div
+                className="font-mono"
+                style={{
+                  marginTop: '1.5rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  fontSize: '0.72rem',
+                  color: 'rgba(255, 255, 255, 0.72)',
+                  letterSpacing: '0.14em',
+                }}
+              >
+                <span>EST. 2023</span>
+                <span style={{ width: '40px', height: '1px', background: 'rgba(255, 255, 255, 0.35)' }} />
+                <span>CAMPUS &amp; CORPORATE</span>
+              </div>
+            </div>
+
+            {/* Right: 3 Stacked Frosted Architectural Stat Cards */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.65rem',
+                minWidth: '210px',
+              }}
+            >
+              {[
+                { val: '42+', label: 'Successful Events Delivered', star: false },
+                { val: '18,000+', label: 'Verified Attendees Hosted', star: false },
+                { val: '4.9', label: 'Organizer Satisfaction', star: true },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  style={{
+                    padding: '0.8rem 1.1rem',
+                    borderRadius: '14px',
+                    background: 'rgba(17, 19, 24, 0.66)',
+                    backdropFilter: 'blur(14px)',
+                    WebkitBackdropFilter: 'blur(14px)',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                  }}
+                >
+                  <div className="font-display" style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <span>{stat.val}</span>
+                    {stat.star && <Star size={16} fill="#f59e0b" color="#f59e0b" />}
+                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'rgba(226, 232, 240, 0.85)' }}>
+                    {stat.label}
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                  {card.sub}
-                </div>
-              </button>
-            );
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

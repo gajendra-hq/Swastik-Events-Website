@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Sparkles, ShieldCheck, ArrowUpRight, Check } from 'lucide-react';
 import { PASS_TIERS } from '../data/eventsData';
-import { soundEngine } from '../utils/soundEngine';
 
 function drawPassTexture(canvas, { name, org, tier }) {
   const ctx = canvas.getContext('2d');
@@ -315,17 +314,17 @@ export default function HoloPass3D({ onBookPass }) {
             }}
           >
             <Sparkles size={14} />
-            <span>LIVE 3D PASS GENERATOR</span>
+            <span>DIGITAL PASS PREVIEW</span>
           </div>
           <h2
             className="font-display"
             style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 800, lineHeight: 1.05 }}
           >
-            Customize Your <span className="text-holo">3D Holo-Pass</span>
+            Customize Your <span className="text-holo">Event Pass</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.75rem', lineHeight: 1.6 }}>
-            Type your name and college below — watch your 3D pearl-titanium badge update in real
-            time. Move your cursor or drag the card to inspect the finish.
+            Enter your name and organization below to preview your personalized digital pass card
+            before downloading your E-Pass.
           </p>
         </div>
 
@@ -360,7 +359,7 @@ export default function HoloPass3D({ onBookPass }) {
                 marginTop: '0.5rem',
               }}
             >
-              HOVER OR DRAG TO ROTATE IN 3D
+              DRAG OR MOVE CURSOR TO PREVIEW PASS FINISH
             </div>
           </div>
 
@@ -426,7 +425,7 @@ export default function HoloPass3D({ onBookPass }) {
               >
                 SELECT ACCESS TIER
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.6rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: '0.65rem' }}>
                 {PASS_TIERS.map((tier) => {
                   const active = selectedTier.id === tier.id;
                   return (
@@ -434,22 +433,24 @@ export default function HoloPass3D({ onBookPass }) {
                       key={tier.id}
                       type="button"
                       onClick={() => {
-                        soundEngine.playClick();
                         setSelectedTier(tier);
                       }}
                       style={{
-                        padding: '0.75rem 0.6rem',
+                        padding: '0.85rem 0.75rem',
                         borderRadius: '14px',
-                        border: active ? `1px solid ${tier.accent}` : '1px solid var(--border-strong)',
-                        background: active ? `${tier.accent}22` : 'var(--pill-bg)',
+                        border: active ? `1.5px solid ${tier.accent}` : '1px solid var(--border-strong)',
+                        background: active ? `${tier.accent}1e` : 'var(--bg-subtle)',
                         color: 'var(--text-primary)',
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'all 0.2s ease',
                       }}
                     >
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>{tier.name.split(' ')[0]}</div>
-                      <div className="font-mono" style={{ fontSize: '0.92rem', fontWeight: 700, color: tier.accent, marginTop: '0.2rem' }}>
+                      <div className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: tier.accent, marginBottom: '0.2rem' }}>
+                        {tier.tag}
+                      </div>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>{tier.name.split(' ')[0]}</div>
+                      <div className="font-mono" style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                         ₹{tier.price}
                       </div>
                     </button>
@@ -462,8 +463,8 @@ export default function HoloPass3D({ onBookPass }) {
               style={{
                 padding: '1rem',
                 borderRadius: '14px',
-                background: 'rgba(15, 23, 42, 0.03)',
-                border: '1px solid rgba(15, 23, 42, 0.08)',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border-glass)',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                 gap: '0.5rem',
@@ -484,7 +485,6 @@ export default function HoloPass3D({ onBookPass }) {
               type="button"
               className="btn-primary"
               onClick={() => {
-                soundEngine.playClick();
                 onBookPass({
                   title: `${selectedTier.name} — ${name || 'Attendee'}`,
                   price: selectedTier.price,

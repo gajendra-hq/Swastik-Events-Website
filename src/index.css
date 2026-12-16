@@ -3,98 +3,101 @@
 :root {
   color-scheme: dark light;
 
-  /* Executive Midnight Slate, Royal Indigo & Sky Palette (Dark Mode Default) */
-  --bg-void: #090d16;
+  /* Architectural Editorial Palette: Deep Charcoal, Warm Stone Gold & Crisp Indigo */
+  --bg-void: #0d0e11;
   --bg-gradient:
-    radial-gradient(circle at 15% 12%, rgba(99, 102, 241, 0.14), transparent 42%),
-    radial-gradient(circle at 85% 18%, rgba(14, 165, 233, 0.14), transparent 42%),
-    linear-gradient(180deg, #090d16 0%, #0d1322 55%, #090d16 100%);
-  --bg-surface: rgba(17, 24, 39, 0.76);
-  --bg-surface-strong: rgba(20, 28, 46, 0.94);
-  --bg-footer: rgba(10, 14, 24, 0.94);
-  --input-bg: #111827;
-  --pill-bg: rgba(255, 255, 255, 0.06);
+    radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.1), transparent 42%),
+    radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.12), transparent 42%),
+    linear-gradient(180deg, #0d0e11 0%, #12141a 55%, #0d0e11 100%);
+  --bg-surface: rgba(22, 24, 30, 0.84);
+  --bg-surface-strong: rgba(27, 29, 36, 0.97);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-footer: rgba(11, 12, 15, 0.97);
+  --input-bg: #15171e;
+  --pill-bg: rgba(255, 255, 255, 0.07);
   --border-glass: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --indigo: #6366f1;
-  --sky: #0ea5e9;
-  --rose: #f43f5e;
+  --indigo: #6366f1;   /* Crisp Electric Indigo */
+  --sky: #f59e0b;      /* Warm Architectural Amber/Gold */
+  --rose: #fb7185;     /* Warm Coral */
   --amber: #f59e0b;
   --emerald: #10b981;
 
-  --grad-brand: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
-  --grad-text: linear-gradient(120deg, #f8fafc 10%, #818cf8 55%, #38bdf8 95%);
+  --grad-brand: linear-gradient(135deg, #4f46e5 0%, #d97706 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 12%, #fde68a 55%, #a5b4fc 95%);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --ghost-bg: rgba(255, 255, 255, 0.06);
-  --ghost-hover-bg: rgba(255, 255, 255, 0.12);
-  --shadow-glass: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --ghost-bg: rgba(255, 255, 255, 0.1);
+  --ghost-hover-bg: rgba(255, 255, 255, 0.18);
+  --shadow-glass: 0 20px 48px rgba(0, 0, 0, 0.5);
 
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* Automatic & Toggleable Light Theme */
+/* Warm Architectural Alabaster Light Mode */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
-    --bg-void: #f8fafc;
+    --bg-void: #f7f5f0;
     --bg-gradient:
-      radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.09), transparent 42%),
-      radial-gradient(circle at 88% 20%, rgba(14, 165, 233, 0.1), transparent 42%),
-      linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #ffffff 100%);
-    --bg-surface: rgba(255, 255, 255, 0.85);
-    --bg-surface-strong: rgba(255, 255, 255, 0.96);
-    --bg-footer: rgba(255, 255, 255, 0.92);
+      radial-gradient(circle at 14% 12%, rgba(79, 70, 229, 0.07), transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.08), transparent 42%),
+      linear-gradient(180deg, #f7f5f0 0%, #efece4 55%, #f7f5f0 100%);
+    --bg-surface: rgba(255, 255, 255, 0.9);
+    --bg-surface-strong: rgba(255, 255, 255, 0.98);
+    --bg-subtle: rgba(17, 19, 24, 0.035);
+    --bg-footer: rgba(255, 255, 255, 0.96);
     --input-bg: #ffffff;
-    --pill-bg: rgba(15, 23, 42, 0.05);
-    --border-glass: rgba(15, 23, 42, 0.09);
-    --border-strong: rgba(15, 23, 42, 0.15);
+    --pill-bg: rgba(17, 19, 24, 0.055);
+    --border-glass: rgba(17, 19, 24, 0.08);
+    --border-strong: rgba(17, 19, 24, 0.15);
 
     --indigo: #4f46e5;
-    --sky: #0284c7;
+    --sky: #d97706;
     --rose: #e11d48;
 
-    --grad-text: linear-gradient(120deg, #0f172a 10%, #4f46e5 55%, #0284c7 95%);
+    --grad-text: linear-gradient(120deg, #111318 10%, #4f46e5 56%, #d97706 96%);
 
-    --text-primary: #0f172a;
+    --text-primary: #111318;
     --text-secondary: #475569;
     --text-muted: #64748b;
-    --ghost-bg: rgba(255, 255, 255, 0.9);
+    --ghost-bg: rgba(255, 255, 255, 0.94);
     --ghost-hover-bg: #ffffff;
-    --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.07);
+    --shadow-glass: 0 14px 36px rgba(17, 19, 24, 0.07);
   }
 }
 
 :root[data-theme='light'] {
-  --bg-void: #f8fafc;
+  --bg-void: #f7f5f0;
   --bg-gradient:
-    radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.09), transparent 42%),
-    radial-gradient(circle at 88% 20%, rgba(14, 165, 233, 0.1), transparent 42%),
-    linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #ffffff 100%);
-  --bg-surface: rgba(255, 255, 255, 0.85);
-  --bg-surface-strong: rgba(255, 255, 255, 0.96);
-  --bg-footer: rgba(255, 255, 255, 0.92);
+    radial-gradient(circle at 14% 12%, rgba(79, 70, 229, 0.07), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.08), transparent 42%),
+    linear-gradient(180deg, #f7f5f0 0%, #efece4 55%, #f7f5f0 100%);
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-surface-strong: rgba(255, 255, 255, 0.98);
+  --bg-subtle: rgba(17, 19, 24, 0.035);
+  --bg-footer: rgba(255, 255, 255, 0.96);
   --input-bg: #ffffff;
-  --pill-bg: rgba(15, 23, 42, 0.05);
-  --border-glass: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.15);
+  --pill-bg: rgba(17, 19, 24, 0.055);
+  --border-glass: rgba(17, 19, 24, 0.08);
+  --border-strong: rgba(17, 19, 24, 0.15);
 
   --indigo: #4f46e5;
-  --sky: #0284c7;
+  --sky: #d97706;
   --rose: #e11d48;
 
-  --grad-text: linear-gradient(120deg, #0f172a 10%, #4f46e5 55%, #0284c7 95%);
+  --grad-text: linear-gradient(120deg, #111318 10%, #4f46e5 56%, #d97706 96%);
 
-  --text-primary: #0f172a;
+  --text-primary: #111318;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --ghost-bg: rgba(255, 255, 255, 0.9);
+  --ghost-bg: rgba(255, 255, 255, 0.94);
   --ghost-hover-bg: #ffffff;
-  --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.07);
+  --shadow-glass: 0 14px 36px rgba(17, 19, 24, 0.07);
 }
 
 *,
@@ -178,8 +181,8 @@ body {
 
 .cyber-grid-overlay {
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 165, 233, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -198,13 +201,13 @@ body {
   background: var(--grad-brand);
   border: none;
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.2s ease;
-  box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.28);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(14, 165, 233, 0.34);
+  box-shadow: 0 14px 32px rgba(219, 39, 119, 0.34);
 }
 
 .btn-primary:active {
@@ -232,16 +235,35 @@ body {
 .btn-ghost:hover {
   background: var(--ghost-hover-bg);
   border-color: var(--indigo);
-  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.16);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.14);
   transform: translateY(-2px);
 }
 
 .section-container {
-  max-width: 1200px;
+  max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.75rem;
   position: relative;
   z-index: 10;
+}
+
+/* Smooth Editorial Card Hover (No gimmicky 3D tilt) */
+.editorial-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--indigo);
+}
+
+.editorial-card .editorial-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card:hover .editorial-card-img {
+  transform: scale(1.05);
 }
 
 @keyframes pulseGlow {
@@ -259,24 +281,22 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--indigo);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
   animation: pulseGlow 2s ease-in-out infinite;
 }
 
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .page-transition {
-  animation: pageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageEnter 0.32s ease;
 }
 
 @media (max-width: 768px) {
