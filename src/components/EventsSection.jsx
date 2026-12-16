@@ -533,7 +533,7 @@ export default function EventsSection({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(310px, 100%), 1fr))',
               gap: '1.5rem',
             }}
           >

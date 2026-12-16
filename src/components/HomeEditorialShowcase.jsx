@@ -96,7 +96,7 @@ export default function HomeEditorialShowcase({ onNavigate, onSelectCategory, on
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
               gap: '3rem',
               alignItems: 'center',
             }}
@@ -351,7 +351,7 @@ export default function HomeEditorialShowcase({ onNavigate, onSelectCategory, on
               borderRadius: '26px',
               padding: 'clamp(1.5rem, 3.5vw, 2.4rem)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))',
               gap: '2.25rem',
               alignItems: 'center',
             }}

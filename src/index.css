@@ -299,6 +299,24 @@ body {
   animation: pageEnter 0.32s ease;
 }
 
+.page-main {
+  flex: 1;
+  padding-top: 2.25rem;
+}
+
+.page-main.is-home {
+  padding-top: 0;
+}
+
+@media (max-width: 1060px) {
+  .page-main {
+    padding-top: 5rem;
+  }
+  .page-main.is-home {
+    padding-top: 2.85rem;
+  }
+}
+
 @media (max-width: 768px) {
   .section-container {
     padding: 0 1rem;

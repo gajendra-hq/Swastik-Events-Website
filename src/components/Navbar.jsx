@@ -38,7 +38,7 @@ export default function Navbar({
       }}
     >
       <nav
-        className={scrolled ? 'glass-panel-strong' : 'glass-panel'}
+        className={`nav-main-bar ${scrolled ? 'glass-panel-strong' : 'glass-panel'}`}
         style={{
           borderRadius: '999px',
           padding: '0.6rem 1.25rem',
@@ -54,6 +54,7 @@ export default function Navbar({
             e.preventDefault();
             onNavigate('home');
           }}
+          className="nav-brand-lockup"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -66,6 +67,7 @@ export default function Navbar({
           <img
             src="./images/swastik_logo.png"
             alt="Swastik Events Logo"
+            className="nav-brand-img"
             style={{
               width: '28px',
               height: '28px',
@@ -73,7 +75,7 @@ export default function Navbar({
               display: 'block',
             }}
           />
-          <span className="font-display" style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '0.02em' }}>
+          <span className="font-display nav-brand-text" style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
             Swastik <span style={{ color: 'var(--indigo)' }}>Events</span>
           </span>
         </a>
@@ -118,10 +120,11 @@ export default function Navbar({
           })}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+        <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
           {/* Compact Icon-Only Sun / Half-Moon Theme Toggle */}
           <button
             type="button"
+            className="nav-icon-btn"
             onClick={onToggleTheme}
             title={isLightTheme ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
             aria-label={isLightTheme ? 'Light Theme Active (Click for Dark)' : 'Dark Theme Active (Click for Light)'}
@@ -149,6 +152,7 @@ export default function Navbar({
           {/* My Passes Digital Wallet */}
           <button
             type="button"
+            className="nav-icon-btn"
             onClick={onOpenPasses}
             title="My Booked Passes"
             aria-label="Open My Passes Wallet"
@@ -176,14 +180,16 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenHost}
-            className="btn-primary"
+            className="btn-primary nav-host-btn"
             style={{
               padding: '0.52rem 1.05rem',
               fontSize: '0.84rem',
             }}
           >
             <PlusCircle size={15} />
-            <span>Host Event</span>
+            <span>
+              Host<span className="nav-host-extra"> Event</span>
+            </span>
           </button>
         </div>
       </nav>
@@ -231,6 +237,44 @@ export default function Navbar({
           }
           .nav-links-mobile {
             display: flex !important;
+            flex-wrap: wrap;
+          }
+        }
+        @media (max-width: 560px) {
+          .nav-main-bar {
+            padding: 0.45rem 0.65rem !important;
+            gap: 0.35rem !important;
+          }
+          .nav-brand-lockup {
+            gap: 0.4rem !important;
+          }
+          .nav-brand-img {
+            width: 22px !important;
+            height: 22px !important;
+          }
+          .nav-brand-text {
+            font-size: 0.94rem !important;
+          }
+          .nav-actions {
+            gap: 0.35rem !important;
+          }
+          .nav-icon-btn {
+            width: 31px !important;
+            height: 31px !important;
+            min-width: 31px !important;
+            min-height: 31px !important;
+          }
+          .nav-host-extra {
+            display: none;
+          }
+          .nav-host-btn {
+            padding: 0.42rem 0.68rem !important;
+            font-size: 0.76rem !important;
+            white-space: nowrap;
+          }
+          .nav-links-mobile button {
+            padding: 0.36rem 0.46rem !important;
+            font-size: 0.72rem !important;
           }
         }
       `}</style>

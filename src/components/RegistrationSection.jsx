@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Ticket, CheckCircle2, Download, Sparkles, Tag, CalendarPlus } from 'lucide-react';
+import { Ticket, CheckCircle2, Download, Sparkles, Tag, CalendarPlus, Check, ArrowUpRight } from 'lucide-react';
 import { PASS_TIERS } from '../data/eventsData';
 import { downloadEventPassPNG, downloadCalendarICS, PROMO_CODES } from '../utils/eventExports';
-import HoloPass3D from './HoloPass3D';
 
 export default function RegistrationSection({ events, onBookPass, onConfirmBooking }) {
   const [name, setName] = useState('');
@@ -110,14 +109,13 @@ export default function RegistrationSection({ events, onBookPass, onConfirmBooki
           className="glass-panel-strong"
           style={{
             borderRadius: '24px',
-            padding: '2rem',
-            maxWidth: '780px',
-            marginBottom: '3rem',
+            padding: 'clamp(1.25rem, 3vw, 2.2rem)',
+            marginBottom: '2.75rem',
           }}
         >
           {!submittedId ? (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '1rem' }}>
                 <div>
                   <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     FULL NAME *
@@ -165,7 +163,7 @@ export default function RegistrationSection({ events, onBookPass, onConfirmBooki
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '1rem' }}>
                 <div>
                   <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     PHONE NUMBER *
@@ -212,7 +210,7 @@ export default function RegistrationSection({ events, onBookPass, onConfirmBooki
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '1rem' }}>
                 <div>
                   <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
                     SELECT EVENT *
@@ -294,7 +292,7 @@ export default function RegistrationSection({ events, onBookPass, onConfirmBooki
                       color: 'var(--text-primary)',
                       fontSize: '0.84rem',
                       outline: 'none',
-                      width: '215px',
+                      width: 'min(215px, 100%)',
                     }}
                   />
                   <button
@@ -366,9 +364,126 @@ export default function RegistrationSection({ events, onBookPass, onConfirmBooki
             </div>
           )}
         </div>
-      </div>
+        {/* Clean 3-Column Access Pass Tiers (No 3D Widget) */}
+        <div style={{ marginTop: '1rem' }}>
+          <div style={{ marginBottom: '1.5rem' }}>
+            <div
+              className="font-mono"
+              style={{
+                fontSize: '0.76rem',
+                color: 'var(--indigo)',
+                letterSpacing: '0.12em',
+                fontWeight: 700,
+                marginBottom: '0.4rem',
+              }}
+            >
+              ACCESS PASS TIERS
+            </div>
+            <h3
+              className="font-display"
+              style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: 'var(--text-primary)' }}
+            >
+              Choose Your Pass Level
+            </h3>
+          </div>
 
-      <HoloPass3D onBookPass={onBookPass} />
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
+              gap: '1.25rem',
+            }}
+          >
+            {PASS_TIERS.map((tier) => {
+              const isSelected = tierId === tier.id;
+              return (
+                <div
+                  key={tier.id}
+                  className={isSelected ? 'glass-panel-strong editorial-card' : 'glass-panel editorial-card'}
+                  style={{
+                    borderRadius: '22px',
+                    padding: '1.65rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '1.25rem',
+                    border: isSelected ? `1.5px solid ${tier.accent}` : '1px solid var(--border-glass)',
+                  }}
+                >
+                  <div>
+                    <div
+                      className="font-mono"
+                      style={{
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        color: tier.accent,
+                        marginBottom: '0.35rem',
+                      }}
+                    >
+                      {tier.tag}
+                    </div>
+                    <h4
+                      className="font-display"
+                      style={{ fontSize: '1.28rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.35rem' }}
+                    >
+                      {tier.name}
+                    </h4>
+                    <div className="font-display" style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1rem' }}>
+                      ₹{tier.price}
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                      {tier.perks.map((perk) => (
+                        <div
+                          key={perk}
+                          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: 'var(--text-secondary)' }}
+                        >
+                          <Check size={15} color={tier.accent} />
+                          <span>{perk}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTierId(tier.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={isSelected ? 'btn-primary' : 'btn-ghost'}
+                      style={{ flex: 1, padding: '0.72rem 1rem', fontSize: '0.84rem' }}
+                    >
+                      <span>{isSelected ? 'Selected in Form' : 'Select Tier'}</span>
+                    </button>
+                    {onBookPass && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onBookPass({
+                            title: tier.name,
+                            price: tier.price,
+                            venue: 'All-Access Summit Pass',
+                            date: 'March 20–22, 2027',
+                            prefillName: name,
+                            prefillOrg: org,
+                          })
+                        }
+                        className="btn-ghost"
+                        style={{ padding: '0.72rem 0.9rem', fontSize: '0.84rem' }}
+                        title="Instant Checkout"
+                      >
+                        <ArrowUpRight size={15} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -20,7 +20,7 @@ export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
             position: 'relative',
             borderRadius: '26px',
             overflow: 'hidden',
-            minHeight: '590px',
+            minHeight: 'clamp(460px, 72vh, 620px)',
             border: '1px solid var(--border-strong)',
             boxShadow: 'var(--shadow-glass)',
             display: 'flex',
@@ -67,7 +67,7 @@ export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
             <div
               className="font-display"
               style={{
-                fontSize: 'clamp(3.6rem, 11.5vw, 8.8rem)',
+                fontSize: 'clamp(2.5rem, 10.5vw, 8.8rem)',
                 fontWeight: 800,
                 lineHeight: 0.88,
                 letterSpacing: '-0.03em',
@@ -221,7 +221,8 @@ export default function HeroSection({ onPulse, onNavigate, onOpenHost }) {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.65rem',
-                minWidth: '210px',
+                flex: '1 1 220px',
+                maxWidth: '280px',
               }}
             >
               {[

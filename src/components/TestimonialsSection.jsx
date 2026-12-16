@@ -47,7 +47,7 @@ export default function TestimonialsSection() {
             borderRadius: '26px',
             padding: 'clamp(1.6rem, 3.5vw, 2.6rem)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
             gap: '2.25rem',
             alignItems: 'center',
           }}

@@ -237,7 +237,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main key={activePage} className="page-transition" style={{ flex: 1, paddingTop: activePage === 'home' ? 0 : '2.25rem' }}>
+      <main key={activePage} className={`page-transition page-main ${activePage === 'home' ? 'is-home' : ''}`}>
         {activePage === 'home' && (
           <>
             <HeroSection
@@ -251,7 +251,11 @@ export default function App() {
               onBookFeatured={(ev) => openBooking(ev)}
             />
             <PortfolioSection onNavigate={navigateTo} />
-            <FeaturesSection onNavigate={navigateTo} onOpenHost={() => setHostModalOpen(true)} />
+            <FeaturesSection
+              onNavigate={navigateTo}
+              onOpenHost={() => setHostModalOpen(true)}
+              onOpenPasses={() => setPassesModalOpen(true)}
+            />
             <TestimonialsSection />
           </>
         )}
