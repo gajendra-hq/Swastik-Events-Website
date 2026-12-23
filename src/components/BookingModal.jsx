@@ -218,9 +218,7 @@ export default function BookingModal({ isOpen, item, onClose, onConfirmBooking }
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 105px', gap: '0.75rem' }}>
                 <div>
-                  <label className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.35rem', fontWeight: 600 }}>
-                    COLLEGE / ORG
-                  </label>
+              
                   <input
                     type="text"
                     value={org}
