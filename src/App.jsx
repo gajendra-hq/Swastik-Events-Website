@@ -1,61 +1,66 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import HomeEditorialShowcase from './components/HomeEditorialShowcase';
-import PortfolioSection from './components/PortfolioSection';
-import FeaturesSection from './components/FeaturesSection';
-import TestimonialsSection from './components/TestimonialsSection';
-import Footer from './components/Footer';
-import { INITIAL_EVENTS_DATA } from './data/eventsData';
+import React, { useState, useEffect, Suspense, lazy } from "react";
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import HomeEditorialShowcase from "./components/HomeEditorialShowcase";
+import PortfolioSection from "./components/PortfolioSection";
+import FeaturesSection from "./components/FeaturesSection";
+import TestimonialsSection from "./components/TestimonialsSection";
+import Footer from "./components/Footer";
+import { INITIAL_EVENTS_DATA } from "./data/eventsData";
 
-const EventsSection = lazy(() => import('./components/EventsSection'));
-const AboutSection = lazy(() => import('./components/AboutSection'));
-const RegistrationSection = lazy(() => import('./components/RegistrationSection'));
-const ContactSection = lazy(() => import('./components/ContactSection'));
-const BookingModal = lazy(() => import('./components/BookingModal'));
-const HostEventModal = lazy(() => import('./components/HostEventModal'));
-const MyPassesModal = lazy(() => import('./components/MyPassesModal'));
+const EventsSection = lazy(() => import("./components/EventsSection"));
+const AboutSection = lazy(() => import("./components/AboutSection"));
+const RegistrationSection = lazy(
+  () => import("./components/RegistrationSection"),
+);
+const ContactSection = lazy(() => import("./components/ContactSection"));
+const BookingModal = lazy(() => import("./components/BookingModal"));
+const HostEventModal = lazy(() => import("./components/HostEventModal"));
+const MyPassesModal = lazy(() => import("./components/MyPassesModal"));
 
 const HASH_TO_PAGE = {
-  '': 'home',
-  '#/': 'home',
-  '#/events': 'events',
-  '#/about': 'about',
-  '#/registration': 'registration',
-  '#/contact': 'contact',
+  "": "home",
+  "#/": "home",
+  "#/events": "events",
+  "#/about": "about",
+  "#/registration": "registration",
+  "#/contact": "contact",
 };
 
 const PAGE_TO_HASH = {
-  home: '#/',
-  events: '#/events',
-  about: '#/about',
-  registration: '#/registration',
-  contact: '#/contact',
+  home: "#/",
+  events: "#/events",
+  about: "#/about",
+  registration: "#/registration",
+  contact: "#/contact",
 };
 
 function getPageFromHash() {
-  return HASH_TO_PAGE[window.location.hash] || 'home';
+  return HASH_TO_PAGE[window.location.hash] || "home";
 }
 
 function getInitialLightTheme() {
   const params = new URLSearchParams(window.location.search);
-  const forced = params.get('theme');
-  if (forced === 'light') return true;
-  if (forced === 'dark') return false;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const forced = params.get("theme");
+  if (forced === "light") return true;
+  if (forced === "dark") return false;
+  return (
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+  );
 }
 
 function PageLoader() {
   return (
     <div
       style={{
-        minHeight: '55vh',
-        display: 'grid',
-        placeItems: 'center',
-        color: 'var(--text-secondary)',
+        minHeight: "55vh",
+        display: "grid",
+        placeItems: "center",
+        color: "var(--text-secondary)",
       }}
     >
-      <span className="font-mono" style={{ fontSize: '0.85rem' }}>
+      <span className="font-mono" style={{ fontSize: "0.85rem" }}>
         Loading page...
       </span>
     </div>
@@ -64,7 +69,7 @@ function PageLoader() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [bookingState, setBookingState] = useState({ open: false, item: null });
   const [hostModalOpen, setHostModalOpen] = useState(false);
   const [passesModalOpen, setPassesModalOpen] = useState(false);
@@ -72,16 +77,16 @@ export default function App() {
 
   const [events, setEvents] = useState(() => {
     try {
-      const savedCustom = localStorage.getItem('swastik_custom_events');
+      const savedCustom = localStorage.getItem("swastik_custom_events");
       const rawCustom = savedCustom ? JSON.parse(savedCustom) : [];
       const customList = rawCustom.map((ev) => ({
         ...ev,
         image:
-          ev.image === './images/dj_party.jpg'
-            ? './images/concert.jpg'
-            : ev.image === './images/workshop.svg'
-            ? './images/workshop.jpg'
-            : ev.image,
+          ev.image === "./images/dj_party.jpg"
+            ? "./images/concert.jpg"
+            : ev.image === "./images/workshop.svg"
+              ? "./images/workshop.jpg"
+              : ev.image,
       }));
       return [...customList, ...INITIAL_EVENTS_DATA];
     } catch {
@@ -91,7 +96,7 @@ export default function App() {
 
   const [savedEventIds, setSavedEventIds] = useState(() => {
     try {
-      const raw = localStorage.getItem('swastik_saved_events');
+      const raw = localStorage.getItem("swastik_saved_events");
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -100,7 +105,7 @@ export default function App() {
 
   const [bookedPasses, setBookedPasses] = useState(() => {
     try {
-      const raw = localStorage.getItem('swastik_booked_passes');
+      const raw = localStorage.getItem("swastik_booked_passes");
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -109,24 +114,31 @@ export default function App() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const forced = params.get('theme');
-    if (forced === 'light' || forced === 'dark') {
-      document.documentElement.setAttribute('data-theme', forced);
+    const forced = params.get("theme");
+    if (forced === "light" || forced === "dark") {
+      document.documentElement.setAttribute("data-theme", forced);
     }
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
     const onSysChange = (e) => {
-      if (!document.documentElement.hasAttribute('data-theme')) {
+      if (!document.documentElement.hasAttribute("data-theme")) {
         setIsLightTheme(e.matches);
-        window.dispatchEvent(new CustomEvent('swastik-theme-change', { detail: { isLight: e.matches } }));
+        window.dispatchEvent(
+          new CustomEvent("swastik-theme-change", {
+            detail: { isLight: e.matches },
+          }),
+        );
       }
     };
-    mq.addEventListener('change', onSysChange);
-    return () => mq.removeEventListener('change', onSysChange);
+    mq.addEventListener("change", onSysChange);
+    return () => mq.removeEventListener("change", onSysChange);
   }, []);
 
   useEffect(() => {
     try {
-      localStorage.setItem('swastik_saved_events', JSON.stringify(savedEventIds));
+      localStorage.setItem(
+        "swastik_saved_events",
+        JSON.stringify(savedEventIds),
+      );
     } catch {
       // ignore storage errors
     }
@@ -134,7 +146,10 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('swastik_booked_passes', JSON.stringify(bookedPasses));
+      localStorage.setItem(
+        "swastik_booked_passes",
+        JSON.stringify(bookedPasses),
+      );
     } catch {
       // ignore storage errors
     }
@@ -143,8 +158,13 @@ export default function App() {
   const handleToggleTheme = () => {
     setIsLightTheme((prev) => {
       const next = !prev;
-      document.documentElement.setAttribute('data-theme', next ? 'light' : 'dark');
-      window.dispatchEvent(new CustomEvent('swastik-theme-change', { detail: { isLight: next } }));
+      document.documentElement.setAttribute(
+        "data-theme",
+        next ? "light" : "dark",
+      );
+      window.dispatchEvent(
+        new CustomEvent("swastik-theme-change", { detail: { isLight: next } }),
+      );
       return next;
     });
   };
@@ -152,19 +172,19 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       setActivePage(getPageFromHash());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   const navigateTo = (pageId) => {
-    const targetHash = PAGE_TO_HASH[pageId] || '#/';
+    const targetHash = PAGE_TO_HASH[pageId] || "#/";
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     } else {
       setActivePage(pageId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -172,22 +192,32 @@ export default function App() {
     setEvents((prev) => {
       const updated = [newEvent, ...prev];
       try {
-        const customOnly = updated.filter((ev) => String(ev.id).startsWith('custom-'));
-        localStorage.setItem('swastik_custom_events', JSON.stringify(customOnly));
+        const customOnly = updated.filter((ev) =>
+          String(ev.id).startsWith("custom-"),
+        );
+        localStorage.setItem(
+          "swastik_custom_events",
+          JSON.stringify(customOnly),
+        );
       } catch {
         // ignore storage errors
       }
       return updated;
     });
-    navigateTo('events');
+    navigateTo("events");
   };
 
   const handleDeleteEvent = (eventId) => {
     setEvents((prev) => {
       const updated = prev.filter((ev) => ev.id !== eventId);
       try {
-        const customOnly = updated.filter((ev) => String(ev.id).startsWith('custom-'));
-        localStorage.setItem('swastik_custom_events', JSON.stringify(customOnly));
+        const customOnly = updated.filter((ev) =>
+          String(ev.id).startsWith("custom-"),
+        );
+        localStorage.setItem(
+          "swastik_custom_events",
+          JSON.stringify(customOnly),
+        );
       } catch {
         // ignore storage errors
       }
@@ -197,7 +227,9 @@ export default function App() {
 
   const handleToggleSaveEvent = (eventId) => {
     setSavedEventIds((prev) =>
-      prev.includes(eventId) ? prev.filter((id) => id !== eventId) : [...prev, eventId]
+      prev.includes(eventId)
+        ? prev.filter((id) => id !== eventId)
+        : [...prev, eventId],
     );
   };
 
@@ -206,8 +238,10 @@ export default function App() {
     if (eventId) {
       setEvents((prev) =>
         prev.map((ev) =>
-          ev.id === eventId ? { ...ev, seatsLeft: Math.max(0, ev.seatsLeft - qty) } : ev
-        )
+          ev.id === eventId
+            ? { ...ev, seatsLeft: Math.max(0, ev.seatsLeft - qty) }
+            : ev,
+        ),
       );
     }
   };
@@ -217,8 +251,8 @@ export default function App() {
   };
 
   const handleSelectCategory = (categoryId) => {
-    setSelectedCategory(categoryId || 'all');
-    navigateTo('events');
+    setSelectedCategory(categoryId || "all");
+    navigateTo("events");
   };
 
   const openBooking = (item = null) => {
@@ -226,7 +260,14 @@ export default function App() {
   };
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div
+      style={{
+        position: "relative",
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Navbar
         activePage={activePage}
         onNavigate={navigateTo}
@@ -237,8 +278,11 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main key={activePage} className={`page-transition page-main ${activePage === 'home' ? 'is-home' : ''}`}>
-        {activePage === 'home' && (
+      <main
+        key={activePage}
+        className={`page-transition page-main ${activePage === "home" ? "is-home" : ""}`}
+      >
+        {activePage === "home" && (
           <>
             <HeroSection
               onNavigate={navigateTo}
@@ -261,7 +305,7 @@ export default function App() {
         )}
 
         <Suspense fallback={<PageLoader />}>
-          {activePage === 'events' && (
+          {activePage === "events" && (
             <EventsSection
               events={events}
               activeCategory={selectedCategory}
@@ -274,14 +318,14 @@ export default function App() {
             />
           )}
 
-          {activePage === 'about' && (
+          {activePage === "about" && (
             <AboutSection
               onNavigate={navigateTo}
               onOpenHost={() => setHostModalOpen(true)}
             />
           )}
 
-          {activePage === 'registration' && (
+          {activePage === "registration" && (
             <RegistrationSection
               events={events}
               onBookPass={(passItem) => openBooking(passItem)}
@@ -289,11 +333,14 @@ export default function App() {
             />
           )}
 
-          {activePage === 'contact' && <ContactSection />}
+          {activePage === "contact" && <ContactSection />}
         </Suspense>
       </main>
 
-      <Footer onNavigate={navigateTo} onOpenHost={() => setHostModalOpen(true)} />
+      <Footer
+        onNavigate={navigateTo}
+        onOpenHost={() => setHostModalOpen(true)}
+      />
 
       <Suspense fallback={null}>
         {hostModalOpen && (

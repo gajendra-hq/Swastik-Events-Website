@@ -12,7 +12,7 @@ class SoundEngine {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioContext();
     }
-    if (this.ctx.state === 'suspended') {
+    if (this.ctx.state === "suspended") {
       this.ctx.resume();
     }
   }
@@ -36,10 +36,10 @@ class SoundEngine {
       const filter = this.ctx.createBiquadFilter();
       const gain = this.ctx.createGain();
 
-      osc.type = 'sine';
+      osc.type = "sine";
       osc.frequency.setValueAtTime(65.41, this.ctx.currentTime); // Deep C2 drone
 
-      filter.type = 'lowpass';
+      filter.type = "lowpass";
       filter.frequency.setValueAtTime(180, this.ctx.currentTime);
 
       gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
@@ -60,7 +60,10 @@ class SoundEngine {
   stopAmbient() {
     if (this.ambientOsc && this.ambientGain && this.ctx) {
       try {
-        this.ambientGain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.3);
+        this.ambientGain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          this.ctx.currentTime + 0.3,
+        );
         const osc = this.ambientOsc;
         setTimeout(() => {
           try {
@@ -98,12 +101,18 @@ class SoundEngine {
     try {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-      osc.type = 'triangle';
+      osc.type = "triangle";
       osc.frequency.setValueAtTime(freqStart, this.ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freqEnd, this.ctx.currentTime + duration);
+      osc.frequency.exponentialRampToValueAtTime(
+        freqEnd,
+        this.ctx.currentTime + duration,
+      );
 
       gain.gain.setValueAtTime(volume, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        this.ctx.currentTime + duration,
+      );
 
       osc.connect(gain);
       gain.connect(this.ctx.destination);

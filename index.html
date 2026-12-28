@@ -15,6 +15,13 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-      <script>setTimeout(function(){var r=document.getElementById("root");if(r && !r.hasChildNodes()){window.location.replace("./dist/index.html"+window.location.hash);}},900);</script>
+    <script>
+      setTimeout(function () {
+        var r = document.getElementById("root");
+        if (r && !r.hasChildNodes()) {
+          window.location.replace("./dist/index.html" + window.location.hash);
+        }
+      }, 900);
+    </script>
   </body>
 </html>

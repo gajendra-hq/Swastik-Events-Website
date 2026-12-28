@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
 
 :root {
   color-scheme: dark light;
@@ -6,8 +6,16 @@
   /* Architectural Editorial Palette: Deep Charcoal, Warm Stone Gold & Crisp Indigo */
   --bg-void: #0d0e11;
   --bg-gradient:
-    radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.1), transparent 42%),
-    radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.12), transparent 42%),
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(245, 158, 11, 0.1),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 85% 18%,
+      rgba(99, 102, 241, 0.12),
+      transparent 42%
+    ),
     linear-gradient(180deg, #0d0e11 0%, #12141a 55%, #0d0e11 100%);
   --bg-surface: rgba(22, 24, 30, 0.84);
   --bg-surface-strong: rgba(27, 29, 36, 0.97);
@@ -18,9 +26,9 @@
   --border-glass: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.22);
 
-  --indigo: #6366f1;   /* Crisp Electric Indigo */
-  --sky: #f59e0b;      /* Warm Architectural Amber/Gold */
-  --rose: #fb7185;     /* Warm Coral */
+  --indigo: #6366f1; /* Crisp Electric Indigo */
+  --sky: #f59e0b; /* Warm Architectural Amber/Gold */
+  --rose: #fb7185; /* Warm Coral */
   --amber: #f59e0b;
   --emerald: #10b981;
 
@@ -34,18 +42,26 @@
   --ghost-hover-bg: rgba(255, 255, 255, 0.18);
   --shadow-glass: 0 20px 48px rgba(0, 0, 0, 0.5);
 
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 /* Warm Architectural Alabaster Light Mode */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
+  :root:not([data-theme="dark"]) {
     --bg-void: #f7f5f0;
     --bg-gradient:
-      radial-gradient(circle at 14% 12%, rgba(79, 70, 229, 0.07), transparent 42%),
-      radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.08), transparent 42%),
+      radial-gradient(
+        circle at 14% 12%,
+        rgba(79, 70, 229, 0.07),
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 86% 18%,
+        rgba(217, 119, 6, 0.08),
+        transparent 42%
+      ),
       linear-gradient(180deg, #f7f5f0 0%, #efece4 55%, #f7f5f0 100%);
     --bg-surface: rgba(255, 255, 255, 0.9);
     --bg-surface-strong: rgba(255, 255, 255, 0.98);
@@ -71,11 +87,19 @@
   }
 }
 
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   --bg-void: #f7f5f0;
   --bg-gradient:
-    radial-gradient(circle at 14% 12%, rgba(79, 70, 229, 0.07), transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.08), transparent 42%),
+    radial-gradient(
+      circle at 14% 12%,
+      rgba(79, 70, 229, 0.07),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(217, 119, 6, 0.08),
+      transparent 42%
+    ),
     linear-gradient(180deg, #f7f5f0 0%, #efece4 55%, #f7f5f0 100%);
   --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-surface-strong: rgba(255, 255, 255, 0.98);
@@ -171,7 +195,8 @@ body {
 }
 
 @keyframes holoShift {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -201,7 +226,9 @@ body {
   background: var(--grad-brand);
   border: none;
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
   box-shadow: 0 10px 26px rgba(124, 58, 237, 0.28);
 }
 
@@ -250,7 +277,10 @@ body {
 
 /* Smooth Editorial Card Hover (No gimmicky 3D tilt) */
 .editorial-card {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
 }
 
 .editorial-card:hover {
@@ -267,7 +297,8 @@ body {
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.65;
     transform: scale(1);
   }

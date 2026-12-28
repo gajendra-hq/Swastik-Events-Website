@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 
-export default function SwastikLogo({ size = 20, color = '#ffffff' }) {
+export default function SwastikLogo({ size = 20, color = "#ffffff" }) {
   return (
     <svg
       width={size}

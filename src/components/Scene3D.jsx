@@ -1,15 +1,15 @@
-import React, { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import React, { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 function createBokehTexture() {
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
   const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.5)');
-  grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  grad.addColorStop(0.35, "rgba(255, 255, 255, 0.5)");
+  grad.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(canvas);
@@ -30,35 +30,38 @@ export default function Scene3D({ pulseTrigger }) {
     if (!container) return;
 
     const isLightSystem = () => {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light') return true;
-      if (attr === 'dark') return false;
-      const forced = new URLSearchParams(window.location.search).get('theme');
-      if (forced === 'light') return true;
-      if (forced === 'dark') return false;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light") return true;
+      if (attr === "dark") return false;
+      const forced = new URLSearchParams(window.location.search).get("theme");
+      if (forced === "light") return true;
+      if (forced === "dark") return false;
+      return (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches
+      );
     };
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(isLightSystem() ? 0xf8fafc : 0x06080d, 0.032);
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
     const onThemeChange = (e) => {
-      if (!document.documentElement.hasAttribute('data-theme')) {
+      if (!document.documentElement.hasAttribute("data-theme")) {
         scene.fog.color.setHex(e.matches ? 0xf8fafc : 0x06080d);
       }
     };
     const onCustomTheme = (e) => {
       scene.fog.color.setHex(e.detail?.isLight ? 0xf8fafc : 0x06080d);
     };
-    mediaQuery.addEventListener('change', onThemeChange);
-    window.addEventListener('swastik-theme-change', onCustomTheme);
+    mediaQuery.addEventListener("change", onThemeChange);
+    window.addEventListener("swastik-theme-change", onCustomTheme);
 
     const camera = new THREE.PerspectiveCamera(
       48,
       window.innerWidth / window.innerHeight,
       0.1,
-      100
+      100,
     );
     camera.position.set(0, 0.2, 9.2);
 
@@ -67,7 +70,7 @@ export default function Scene3D({ pulseTrigger }) {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: 'default',
+        powerPreference: "default",
       });
     } catch {
       return undefined;
@@ -99,8 +102,8 @@ export default function Scene3D({ pulseTrigger }) {
     }
 
     const bokehGeo = new THREE.BufferGeometry();
-    bokehGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
-    bokehGeo.setAttribute('color', new THREE.BufferAttribute(bCol, 3));
+    bokehGeo.setAttribute("position", new THREE.BufferAttribute(bPos, 3));
+    bokehGeo.setAttribute("color", new THREE.BufferAttribute(bCol, 3));
 
     const bokehMat = new THREE.PointsMaterial({
       size: 0.36,
@@ -130,8 +133,8 @@ export default function Scene3D({ pulseTrigger }) {
       burstVel.push(new THREE.Vector3(0, 0, 0));
     }
     const burstGeo = new THREE.BufferGeometry();
-    burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
-    burstGeo.setAttribute('color', new THREE.BufferAttribute(burstCol, 3));
+    burstGeo.setAttribute("position", new THREE.BufferAttribute(burstPos, 3));
+    burstGeo.setAttribute("color", new THREE.BufferAttribute(burstCol, 3));
     const burstMat = new THREE.PointsMaterial({
       size: 0.32,
       map: bokehTex,
@@ -160,8 +163,8 @@ export default function Scene3D({ pulseTrigger }) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", handleResize);
 
     const clock = new THREE.Clock();
     let animId;
@@ -183,7 +186,7 @@ export default function Scene3D({ pulseTrigger }) {
           burstVel[i].set(
             Math.sin(phi) * Math.cos(theta) * spd,
             Math.cos(phi) * spd,
-            Math.sin(phi) * Math.sin(theta) * spd
+            Math.sin(phi) * Math.sin(theta) * spd,
           );
         }
         pAttr.needsUpdate = true;
@@ -198,7 +201,7 @@ export default function Scene3D({ pulseTrigger }) {
             i,
             pAttr.getX(i) + burstVel[i].x,
             pAttr.getY(i) + burstVel[i].y,
-            pAttr.getZ(i) + burstVel[i].z
+            pAttr.getZ(i) + burstVel[i].z,
           );
           burstVel[i].multiplyScalar(0.95);
         }
@@ -218,10 +221,10 @@ export default function Scene3D({ pulseTrigger }) {
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-      mediaQuery.removeEventListener('change', onThemeChange);
-      window.removeEventListener('swastik-theme-change', onCustomTheme);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", handleResize);
+      mediaQuery.removeEventListener("change", onThemeChange);
+      window.removeEventListener("swastik-theme-change", onCustomTheme);
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -236,10 +239,10 @@ export default function Scene3D({ pulseTrigger }) {
     <div
       ref={mountRef}
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
         zIndex: 0,
-        pointerEvents: 'none',
+        pointerEvents: "none",
       }}
       aria-hidden="true"
     />

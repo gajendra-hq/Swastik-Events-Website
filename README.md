@@ -5,6 +5,7 @@ A production-ready, responsive 5-page **Event Discovery, Hosting & Digital Pass 
 ---
 
 ## Key Features
+
 - **5-Page Hash-Routed Architecture (`#/`)**:
   1. **Home (`#/`)**: Centered hero layout with interactive 3D ambient particle canvas, celebration click burst, quick-access shortcuts, and Community Testimonials.
   2. **Events (`#/events`)**: Multi-category discovery (`College Fests`, `Corporate & Tech`, `Concerts & Culture`, `Esports Arena`, `Workshops`), real-time search, multi-mode sorting (`Featured`, `Price Low–High`, `Price High–Low`, `Seats Filling Fast`), event bookmarking (`Saved`), live **Host Event** creation + custom event deletion, and an **Event Details Modal** with share link & `.ICS` Calendar invite download.
@@ -18,6 +19,7 @@ A production-ready, responsive 5-page **Event Discovery, Hosting & Digital Pass 
 ---
 
 ## Tech Stack
+
 - **Frontend**: React 19, Vite 8, CSS Custom Properties (Dark/Light design system)
 - **3D & Graphics**: Three.js (`WebGLRenderer`, `OrbitControls`, `CanvasTexture` pass rendering, `BufferGeometry` particle system), HTML5 Canvas E-Pass generator
 - **Icons & Export**: `lucide-react`, native `.ICS` iCalendar generator, `localStorage` persistence
@@ -25,17 +27,21 @@ A production-ready, responsive 5-page **Event Discovery, Hosting & Digital Pass 
 ---
 
 ## Option 1: Open Instantly with VS Code "Go Live"
+
 1. Extract the project folder and open it in **VS Code**.
 2. Click **Go Live** (Live Server) on `index.html` — it automatically redirects to the pre-built static `./dist/index.html` bundle.
 
 ## Option 2: Run Development Mode
+
 ```bash
 npm install
 npm run dev
 ```
+
 Open `http://localhost:5173/` in your browser.
 
 ## Push to GitHub
+
 ```bash
 git init
 git add .
